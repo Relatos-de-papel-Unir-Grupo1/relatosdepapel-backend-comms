@@ -1,0 +1,58 @@
+server:
+  port: 8082
+
+spring:
+  application:
+    name: Comms
+  
+  rabbitmq:
+    host: ${RABBITMQ_HOST:localhost}
+    port: ${RABBITMQ_PORT:5672}
+    username: ${RABBITMQ_USERNAME:guest}
+    password: ${RABBITMQ_PASSWORD:guest}
+    virtual-host: ${RABBITMQ_VIRTUAL_HOST:/}
+
+  mail:
+    host: ${MAIL_HOST:smtp.gmail.com}
+    port: ${MAIL_PORT:587}
+    username: ${MAIL_USERNAME}
+    password: ${MAIL_PASSWORD}
+    properties:
+      mail:
+        transport:
+          protocol: smtp
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+          ssl:
+            trust: ${MAIL_HOST:smtp.gmail.com}
+### eureka
+eureka:
+    client:
+        service-url:
+            defaultZone: ${EUREKA_URL:http://localhost:8761/eureka/}
+    instance:
+        prefer-ip-address: true
+        hostname: relatosdepapel-comms
+rabbitmq:
+    queues:
+      mails:
+        order-created: order-created-queue
+      exchange:
+        orders: pedidos.creados
+      routing:
+        key:
+          order:
+            created: order.created
+email:
+    notifications:
+        to: ${NOTIFICATION_EMAIL_TO:notifications@relatosdepapel.com}
+        from: ${NOTIFICATION_EMAIL_FROM:UNIR Relatos de papel <notification@relatosdepapel.com>}
+
+# Configuración de logging
+logging:
+  level:
+    com.unir.supplies.communications: DEBUG
+    org.springframework.amqp: INFO
+    org.springframework.mail: DEBUG
