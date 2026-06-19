@@ -23,7 +23,7 @@ public class SupportChatController {
         SupportChatMessage responseMessage = new SupportChatMessage(
             message.getClientId(),
              response,
-              SupportChatMessage.MessageType.SUPPORT_MESSAGE,
+              SupportChatMessage.MessageType.SUPPORT_RESPONSE,
                "SUPPORT_AGENT");
 
         messagingTemplate.convertAndSend("/topic/support/" + message.getClientId(), responseMessage);

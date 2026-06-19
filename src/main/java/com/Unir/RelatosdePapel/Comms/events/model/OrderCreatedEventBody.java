@@ -15,10 +15,10 @@ import java.util.List;
 @NoArgsConstructor
 @AllArgsConstructor
 public class OrderCreatedEventBody {
-    private String orderName;
+    private String orderNumber;
     private LocalDateTime orderDate;
     private BigDecimal total;
     private String status;
-    private String ownerId;
+    private String userId;
     private List<OrderItemEvent> orderItems;
 }

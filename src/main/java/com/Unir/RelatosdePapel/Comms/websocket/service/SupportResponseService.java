@@ -1,12 +1,22 @@
 package com.Unir.RelatosdePapel.Comms.websocket.service;
 
+import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.stereotype.Service;
 
 @Service
 public class SupportResponseService {
+
+    private final ChatClient chatClient;
+
+    public SupportResponseService(ChatClient.Builder builder) {
+        this.chatClient = builder.build();
+    }
+
     public String generateResponse(String clientMessage) {
-        // Aquí puedes implementar la lógica para generar una respuesta basada en el mensaje del cliente.
-        // Por ejemplo, podrías usar un modelo de lenguaje o una base de datos de respuestas predefinidas.
-        return "Respuesta automática a: " + clientMessage;
+        return chatClient.prompt()
+                .system("Eres un agente que da soporte para la venta de libros de la libreria relatos de papel")
+                .user("Genera una respuesta para el siguiente mensaje: " + clientMessage)
+                .call()
+                .content();
     }
 }

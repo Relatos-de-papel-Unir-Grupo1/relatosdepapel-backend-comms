@@ -26,7 +26,7 @@ public class SupportChatMessage {
 
     public enum MessageType {
         CLIENT_MESSAGE,
-        SUPPORT_MESSAGE,
+        SUPPORT_RESPONSE,
         SYSTEM_MESSAGE
     }
 }

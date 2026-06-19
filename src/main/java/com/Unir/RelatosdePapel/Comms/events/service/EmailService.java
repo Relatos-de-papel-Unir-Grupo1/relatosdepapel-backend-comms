@@ -31,14 +31,14 @@ public class EmailService {
             SimpleMailMessage message = new SimpleMailMessage();
             message.setTo(defaultEmailTo);
             message.setFrom(emailFrom);
-            message.setSubject("Nuevo Pedido Creado - " + event.getBody().getOrderName());
+            message.setSubject("Nuevo Pedido Creado - " + event.getBody().getOrderNumber());
             message.setText(buildEmailContent(event));
             mailSender.send(message);
             log.info("Notificación de correo enviada exitosamente para el pedido: {}",
-                    event.getBody().getOrderName());
+                    event.getBody().getOrderNumber());
         } catch (Exception e) {
             log.error("Error al enviar notificación de correo para el pedido: {}",
-                    event.getBody().getOrderName(), e);
+                    event.getBody().getOrderNumber(), e);
         }
     }
 
@@ -48,8 +48,8 @@ public class EmailService {
         content.append("Se ha creado un nuevo pedido en el sistema.\n\n");
         content.append("Detalles del Pedido:\n");
         content.append("==================\n");
-        content.append("Nombre del Pedido: ").append(event.getBody().getOrderName()).append("\n");
-        content.append("ID del Propietario: ").append(event.getBody().getOwnerId()).append("\n");
+        content.append("Número del Pedido: ").append(event.getBody().getOrderNumber()).append("\n");
+        content.append("ID del Propietario: ").append(event.getBody().getUserId()).append("\n");
         content.append("Fecha del Pedido: ").append(
                 event.getBody().getOrderDate().format(DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm"))
         ).append("\n");
@@ -63,7 +63,7 @@ public class EmailService {
         content.append("====================\n");
 
         for (OrderItemEvent item : event.getBody().getOrderItems()) {
-            content.append("- ID Catálogo: ").append(item.getIdCatalogue()).append("\n");
+            content.append("- ID Libro: ").append(item.getIdBook()).append("\n");
             content.append("  Cantidad: ").append(item.getQuantity()).append("\n");
             content.append("  Subtotal: ").append(
                     NumberFormat.getCurrencyInstance(new Locale("es", "ES"))
