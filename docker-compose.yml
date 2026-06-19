@@ -9,21 +9,8 @@ services:
       - "8080"
     env_file:
       - .env
-    depends_on:
-      - db
     networks:
-      - relatosdepapel-net
-  rabbitmq:
-    image: rabbitmq:3-management
-    ports:
-      - "5672:5672"
-      - "15672:15672"
-    networks:
-      - relatosdepapel-net
-
+      - relatosdepapel-net  
 networks:
   relatosdepapel-net:
     external: true
-    
-volumes:
-  db_data: 

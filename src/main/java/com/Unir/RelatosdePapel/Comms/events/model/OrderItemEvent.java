@@ -12,7 +12,7 @@ import java.math.BigDecimal;
 @NoArgsConstructor
 @AllArgsConstructor
 public class OrderItemEvent {
-    private String idCatalogue;
+    private Long idBook;
     private Integer quantity;
     private BigDecimal subTotal;
 }

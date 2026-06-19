@@ -1,15 +1,20 @@
-server:
-  port: 8082
-
 spring:
   application:
     name: Comms
   
+  ai:
+    google:
+      genai:
+        api-key: ${GEMINI_API_KEY}
+        chat:
+          options:
+            model: gemini-2.5-flash
+  
   rabbitmq:
     host: ${RABBITMQ_HOST:localhost}
     port: ${RABBITMQ_PORT:5672}
-    username: ${RABBITMQ_USERNAME:guest}
-    password: ${RABBITMQ_PASSWORD:guest}
+    username: ${RABBITMQ_USERNAME:dwfs}
+    password: ${RABBITMQ_PASSWORD:rabbitmq}
     virtual-host: ${RABBITMQ_VIRTUAL_HOST:/}
 
   mail:
@@ -36,23 +41,23 @@ eureka:
         prefer-ip-address: true
         hostname: relatosdepapel-comms
 rabbitmq:
-    queues:
-      mails:
-        order-created: order-created-queue
-      exchange:
-        orders: pedidos.creados
-      routing:
-        key:
-          order:
-            created: order.created
+  queue:
+    mails:
+      order-created: order-created-queue
+  exchange:
+      orders: pedidos.creados
+  routing:
+      key:
+        order:
+          created: order.created
 email:
-    notifications:
-        to: ${NOTIFICATION_EMAIL_TO:notifications@relatosdepapel.com}
-        from: ${NOTIFICATION_EMAIL_FROM:UNIR Relatos de papel <notification@relatosdepapel.com>}
+  notification:
+    to: ${NOTIFICATION_EMAIL_TO:notifications@relatosdepapel.com}
+    from: ${NOTIFICATION_EMAIL_FROM:UNIR Relatos de papel <notification@relatosdepapel.com>}
 
 # Configuración de logging
 logging:
   level:
-    com.unir.supplies.communications: DEBUG
+    com.unir.RelatosdePapel.Comms: DEBUG
     org.springframework.amqp: INFO
     org.springframework.mail: DEBUG

@@ -18,17 +18,17 @@ public class OrderEventListener {
     public void handleOrderCreatedEvent(OrderCreatedEvent event) {
         try {
             log.info("Recibido evento de pedido creado: {} - EventId: {}",
-                    event.getBody().getOrderName(),
+                    event.getBody().getOrderNumber(),
                     event.getHeader().getEventId());
 
             // Enviar notificación por correo
             emailService.sendOrderCreatedNotification(event);
 
             log.info("Evento procesado exitosamente para el pedido: {}",
-                    event.getBody().getOrderName());
+                    event.getBody().getOrderNumber());
         } catch (Exception e) {
             log.error("Error al procesar evento de pedido creado: {} - EventId: {}",
-                    event.getBody().getOrderName(),
+                    event.getBody().getOrderNumber(),
                     event.getHeader().getEventId(), e);
             // Aquí podrías implementar lógica de retry o dead letter queue
             throw e; // Re-lanzar para que RabbitMQ pueda manejar el retry
